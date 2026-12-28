@@ -1,0 +1,127 @@
+{
+  "updatedAt": "2026-12-28T22:09:39+08:00",
+  "source": "ESPN public scoreboard",
+  "games": [
+    {
+      "id": "401910195",
+      "date": "2026-12-27T20:30Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Oklahoma City Thunder",
+      "awayScore": "119",
+      "home": "Houston Rockets",
+      "homeScore": "102"
+    },
+    {
+      "id": "401910196",
+      "date": "2026-12-27T23:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Washington Wizards",
+      "awayScore": "104",
+      "home": "Cleveland Cavaliers",
+      "homeScore": "123"
+    },
+    {
+      "id": "401910197",
+      "date": "2026-12-27T23:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Charlotte Hornets",
+      "awayScore": "129",
+      "home": "Miami Heat",
+      "homeScore": "123"
+    },
+    {
+      "id": "401910198",
+      "date": "2026-12-27T23:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Brooklyn Nets",
+      "awayScore": "106",
+      "home": "New York Knicks",
+      "homeScore": "115"
+    },
+    {
+      "id": "401910199",
+      "date": "2026-12-27T23:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Milwaukee Bucks",
+      "awayScore": "92",
+      "home": "Orlando Magic",
+      "homeScore": "113"
+    },
+    {
+      "id": "401910200",
+      "date": "2026-12-27T23:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Utah Jazz",
+      "awayScore": "122",
+      "home": "Sacramento Kings",
+      "homeScore": "117"
+    },
+    {
+      "id": "401910201",
+      "date": "2026-12-28T00:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Portland Trail Blazers",
+      "awayScore": "97",
+      "home": "Detroit Pistons",
+      "homeScore": "104"
+    },
+    {
+      "id": "401910202",
+      "date": "2026-12-28T00:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Atlanta Hawks",
+      "awayScore": "96",
+      "home": "San Antonio Spurs",
+      "homeScore": "132"
+    },
+    {
+      "id": "401910203",
+      "date": "2026-12-28T01:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Indiana Pacers",
+      "awayScore": "102",
+      "home": "Denver Nuggets",
+      "homeScore": "125"
+    },
+    {
+      "id": "401910204",
+      "date": "2026-12-28T01:30Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Minnesota Timberwolves",
+      "awayScore": "104",
+      "home": "Golden State Warriors",
+      "homeScore": "105"
+    },
+    {
+      "id": "401910205",
+      "date": "2026-12-28T02:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Philadelphia 76ers",
+      "awayScore": "119",
+      "home": "LA Clippers",
+      "homeScore": "117"
+    },
+    {
+      "id": "401910206",
+      "date": "2026-12-28T02:00Z",
+      "state": "post",
+      "detail": "Final",
+      "away": "Memphis Grizzlies",
+      "awayScore": "98",
+      "home": "Los Angeles Lakers",
+      "homeScore": "110"
+    }
+  ],
+  "error": null
+}

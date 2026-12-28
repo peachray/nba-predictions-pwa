@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日 NBA 賽事預測</title>
+<meta name="description" content="每日 NBA 勝負預測：勝率、信心、風險、翻盤候選">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f172a">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}
+.time{color:#94a3b8;font-size:13px}.teams{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.team{font-size:20px;font-weight:700}.rec{font-size:12px;color:#94a3b8;font-weight:400}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
+.bar .a{background:#38bdf8;color:#082f49;display:flex;align-items:center;justify-content:center}
+.bar .h{background:#f59e0b;color:#451a03;display:flex;align-items:center;justify-content:center}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+.pick{background:#22c55e;color:#052e16}.lean{background:#475569;color:#e2e8f0}
+.risk-低{background:#14532d;color:#86efac}.risk-中{background:#713f12;color:#fde68a}.risk-高{background:#7f1d1d;color:#fecaca}
+.upset{background:#eab308;color:#422006}.reason{color:#cbd5e1;font-size:14px;line-height:1.6}
+.probs{font-size:12px;color:#94a3b8}.section{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
+footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
+<div class="grid" id="games"></div>
+<div class="section" id="live">即時比分載入中…</div>
+<div class="section" id="extra"></div>
+<footer>勝率為分析估計，不保證命中。資料來源：Covers 賠率、TeamRankings、NBA 官方傷兵報告、CBS、RotoWire、Basketball-Reference、NBA.com Stats。每天 18:00 初步版、23:00 最終版更新，同一連結直接生效。</footer>
+</div><script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('data/predictions.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+ document.getElementById('meta').textContent=`美國 ${d.gameDateUs} 賽事・${d.edition}・更新 ${d.updatedAt}・${d.deadlineNote}`;
+ document.getElementById('games').innerHTML=d.games.map(g=>`<div class="card">
+  <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・賠率 ${esc(g.moneylineAway)} / ${esc(g.moneylineHome)}</div>
+  <div class="teams"><span class="team">${esc(g.awayTeam)} <span class="rec">${esc(g.awayRecord)}・淨勝分 ${g.awayAvgMargin>0?'+':''}${g.awayAvgMargin}（近10 ${g.awayRecentMargin>0?'+':''}${g.awayRecentMargin}）</span></span><span>@</span>
+  <span class="team">${esc(g.homeTeam)} <span class="rec">${esc(g.homeRecord)}・淨勝分 ${g.homeAvgMargin>0?'+':''}${g.homeAvgMargin}（近10 ${g.homeRecentMargin>0?'+':''}${g.homeRecentMargin}）</span></span></div>
+  <div class="bar"><div class="a" style="width:${g.winProbAway}%">${g.winProbAway}%</div><div class="h" style="width:${g.winProbHome}%">${g.winProbHome}%</div></div>
+  <div class="probs">市場 ${g.marketProbAway}/${g.marketProbHome}・模型 ${g.modelProbAway}/${g.modelProbHome}・綜合 ${g.winProbAway}/${g.winProbHome}</div>
+  <div style="margin:8px 0"><span class="badge ${g.isPass?'lean':'pick'}">${g.isPass?'傾向':'👉 下'} ${esc(g.pickTeam)} 贏${g.isPass?'（沒把握）':''}</span>
+  <span class="badge risk-${esc(g.risk)}">${esc(g.risk)}風險</span><span class="badge lean">信心${esc(g.confidence)}</span>
+  ${g.upset?`<span class="badge upset">⭐ 翻盤選 ${esc(g.upset.team)} ${esc(g.upset.odds)}・${g.upset.prob}%</span>`:''}</div>
+  <div class="reason">${esc(g.reason)}</div></div>`).join('');
+ const ups=d.upsetCandidates||[];
+ document.getElementById('extra').innerHTML=`<h3 style="margin-top:0">⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格候選'}</p>
+ <h3>🏆 最佳預測排名</h3><p class="reason">${(d.bestRanking||[]).map(esc).join(' ＞ ')}</p><p class="probs">${esc(d.note||'')}</p>`;
+}).catch(e=>{document.getElementById('meta').textContent='資料載入失敗，請稍後重新整理';});
+fetch('data/live.json?t='+Date.now()).then(r=>r.json()).then(l=>{
+ document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">更新 '+esc(l.updatedAt)+'・來源 '+esc(l.source)+(l.error?'・抓取失敗：'+esc(l.error):'')+'</p>'+(l.games.length?l.games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
+}).catch(()=>{document.getElementById('live').textContent='即時比分載入失敗';});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
