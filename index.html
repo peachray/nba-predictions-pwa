@@ -45,8 +45,18 @@ fetch('data/predictions.json?t='+Date.now()).then(r=>r.json()).then(d=>{
  document.getElementById('extra').innerHTML=`<h3 style="margin-top:0">⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格候選'}</p>
  <h3>🏆 最佳預測排名</h3><p class="reason">${(d.bestRanking||[]).map(esc).join(' ＞ ')}</p><p class="probs">${esc(d.note||'')}</p>`;
 }).catch(e=>{document.getElementById('meta').textContent='資料載入失敗，請稍後重新整理';});
-fetch('data/live.json?t='+Date.now()).then(r=>r.json()).then(l=>{
- document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">更新 '+esc(l.updatedAt)+'・來源 '+esc(l.source)+(l.error?'・抓取失敗：'+esc(l.error):'')+'</p>'+(l.games.length?l.games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
-}).catch(()=>{document.getElementById('live').textContent='即時比分載入失敗';});
+async function loadLive(){
+ try{
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?t='+Date.now());
+  const d=await r.json();
+  const games=(d.events||[]).map(e=>{const c=e.competitions[0];const t={};c.competitors.forEach(x=>t[x.homeAway]=x);return{away:t.away.team.displayName,awayScore:t.away.score,home:t.home.team.displayName,homeScore:t.home.score,detail:e.status.type.detail};});
+  document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">更新 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'・來源 ESPN 公開比分・每 60 秒自動更新</p>'+(games.length?games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
+ }catch(e){
+  try{const l=await (await fetch('data/live.json?t='+Date.now())).json();
+   document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">即時抓取失敗，顯示備份資料・更新 '+esc(l.updatedAt)+'</p>'+(l.games.length?l.games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
+  }catch(e2){document.getElementById('live').textContent='即時比分載入失敗';}
+ }
+}
+loadLive();setInterval(loadLive,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
