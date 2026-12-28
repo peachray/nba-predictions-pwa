@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NBA預測</string>
+    <string name="title_activity_main">NBA預測</string>
+    <string name="package_name">io.github.peachray.nbapredictions</string>
+    <string name="custom_url_scheme">io.github.peachray.nbapredictions</string>
+</resources>

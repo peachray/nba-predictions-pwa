@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日 NBA 賽事預測</title>
+<meta name="description" content="每日 NBA 勝負預測：勝率、信心、風險、翻盤候選、我的下注紀錄">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NBA預測"><meta name="theme-color" content="#0f172a">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px;margin-bottom:12px;line-height:1.6}
+.notice{background:#172554;border:1px solid #1d4ed8;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}
+.time{color:#94a3b8;font-size:13px}.teams{display:flex;justify-content:space-between;align-items:flex-start;margin:8px 0;gap:8px}
+.team{font-size:20px;font-weight:700}.rec{display:block;font-size:12px;color:#94a3b8;font-weight:400;margin-top:2px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
+.bar .a{background:#38bdf8;color:#082f49;display:flex;align-items:center;justify-content:center;transition:width .5s}
+.bar .h{background:#f59e0b;color:#451a03;display:flex;align-items:center;justify-content:center;transition:width .5s}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+.pick{background:#22c55e;color:#052e16}.lean{background:#475569;color:#e2e8f0}
+.risk-低{background:#14532d;color:#86efac}.risk-中{background:#713f12;color:#fde68a}.risk-高{background:#7f1d1d;color:#fecaca}
+.upset{background:#eab308;color:#422006}.reason{color:#cbd5e1;font-size:14px;line-height:1.7}
+.probs{font-size:12px;color:#94a3b8;line-height:1.7}
+.section{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
+details{margin-top:10px;border-top:1px solid #334155;padding-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;color:#7dd3fc}
+details .reason{margin:6px 0}details b{color:#e2e8f0}
+.betbox{margin-top:12px;border-top:1px solid #334155;padding-top:12px}
+.betrow{display:flex;gap:8px}.betbtn{flex:1;min-height:56px;border-radius:12px;border:2px solid #475569;background:#0f172a;color:#e2e8f0;font-size:16px;font-weight:700;cursor:pointer;padding:6px}
+.betbtn small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
+.betbtn.sel{border-color:#22c55e;background:#14532d;color:#fff}.betbtn.sel-nobet{border-color:#f59e0b;background:#713f12;color:#fff}
+.stakerow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.stakerow input{width:90px;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px}
+.quick{padding:8px 12px;border-radius:999px;border:1px solid #475569;background:#334155;color:#e2e8f0;cursor:pointer;font-weight:700}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.tag-follow{background:#22c55e;color:#052e16}.tag-upset{background:#eab308;color:#422006}.tag-self{background:#38bdf8;color:#082f49}.tag-nobet{background:#f59e0b;color:#451a03}.tag-none{background:#475569;color:#e2e8f0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stat{background:#0f172a;border-radius:12px;padding:10px 4px}.stat .n{font-size:20px;font-weight:800}.stat .l{font-size:11px;color:#94a3b8}
+.pos{color:#4ade80}.neg{color:#f87171}
+.log{font-size:13px;line-height:1.8;color:#cbd5e1}
+footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
+<div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／22:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。隨著時間段，傷兵、賠率與狀態可能有些許改變，勝率顯示會小幅調整；<b>每次改變的原因、時間與調整幅度都會寫在下方「即時變化紀錄」</b>，抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
+<div class="section" id="myrecord" style="margin-top:0"></div>
+<div class="grid" id="games" style="margin-top:14px"></div>
+<div class="section" id="rank"></div>
+<div class="section" id="live">即時比分載入中…</div>
+<div class="section" id="changelog"></div>
+<footer>勝率為分析估計，不保證命中。資料來源：Covers 賠率、TeamRankings、NBA 官方傷兵報告、CBS、RotoWire、Basketball-Reference、NBA.com Stats、ESPN 公開比分。每天 17:00 初步版、22:00 最終版更新（下注截止 24:00），同一連結直接生效。</footer>
+</div><script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EN={'鵜鶘':'Pelicans','暴龍':'Raptors','騎士':'Cavaliers','塞爾提克':'Celtics','勇士':'Warriors','太陽':'Suns','灰狼':'Timberwolves','金塊':'Nuggets','熱火':'Heat','黃蜂':'Hornets','湖人':'Lakers','快艇':'Clippers','尼克':'Knicks','籃網':'Nets','公鹿':'Bucks','魔術':'Magic','老鷹':'Hawks','馬刺':'Spurs','活塞':'Pistons','拓荒者':'Trail Blazers','溜馬':'Pacers','雷霆':'Thunder','火箭':'Rockets','爵士':'Jazz','國王':'Kings','巫師':'Wizards','七六人':'76ers','76人':'76ers','公牛':'Bulls','灰熊':'Grizzlies','獨行俠':'Mavericks','小牛':'Mavericks'};
+let DATA=null, liveAdj={}, liveInfo={};
+const BETKEY='nba-my-bets-v1', LOGKEY='nba-change-log-v1';
+const loadBets=()=>{try{return JSON.parse(localStorage.getItem(BETKEY))||{}}catch(e){return{}}};
+const saveBets=b=>localStorage.setItem(BETKEY,JSON.stringify(b));
+const gameKey=g=>DATA.gameDateUs+'|'+g.awayTeam+'@'+g.homeTeam;
+const fmtM=v=>(v>0?'+':'')+v;
+function tagOf(g,b){if(!b)return['未記錄','tag-none'];if(b.noBet)return['沒下注','tag-nobet'];
+ if(g.upset&&b.team===g.upset.team)return['翻盤','tag-upset'];
+ if(b.team===g.pickTeam)return['跟單','tag-follow'];return['自選','tag-self'];}
+function oddsNum(s){const n=parseFloat(String(s).replace('+',''));return isNaN(n)?null:n;}
+function profit(b){if(!b||b.noBet||!b.result||!b.stake)return 0;const o=oddsNum(b.odds);
+ if(b.result!==b.team)return -b.stake;if(o==null)return 0;return b.stake*(o>0?o/100:100/Math.abs(o));}
+function renderRecord(){
+ const bets=loadBets(),list=Object.values(bets);
+ const placed=list.filter(b=>!b.noBet),nobet=list.filter(b=>b.noBet).length;
+ const settled=placed.filter(b=>b.result),wins=settled.filter(b=>b.result===b.team).length;
+ const pnl=settled.reduce((s,b)=>s+profit(b),0),pending=placed.length-settled.length;
+ const today=DATA?list.filter(b=>b.gameDateUs===DATA.gameDateUs):[];
+ document.getElementById('myrecord').innerHTML=`<h3 style="margin-top:0">🎲 我的下注紀錄 <span class="probs">（只存在這台裝置）</span></h3>
+ <div class="stats">
+ <div class="stat"><div class="n">${placed.length}</div><div class="l">累計下注場</div></div>
+ <div class="stat"><div class="n">${wins}-${settled.length-wins}</div><div class="l">勝-敗（待結 ${pending}）</div></div>
+ <div class="stat"><div class="n ${pnl>0?'pos':pnl<0?'neg':''}">${pnl>0?'+':''}${pnl.toFixed(1)}萬</div><div class="l">支票損益</div></div>
+ <div class="stat"><div class="n">${nobet}</div><div class="l">沒下注場</div></div></div>
+ <p class="probs">今日已記錄 ${today.length} 場。點下方每場的隊伍即可下注，可改選、取消或標沒下注；金額單位：萬支票。</p>`;
+}
+function renderGames(){
+ const bets=loadBets();
+ document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
+  const k=gameKey(g),b=bets[k],[tag,cls]=tagOf(g,b);
+  const adj=liveAdj[k]||0, pa=Math.round((g.winProbAway+adj)*10)/10, ph=Math.round((100-pa)*10)/10;
+  const li=liveInfo[k];
+  return `<div class="card">
+  <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・獨贏賠率 客 ${esc(g.moneylineAway)} / 主 ${esc(g.moneylineHome)}${li?`・<b>${esc(li)}</b>`:''}</div>
+  <div class="teams"><span class="team">${esc(g.awayTeam)}<span class="rec">${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）</span></span><span>@</span>
+  <span class="team" style="text-align:right">${esc(g.homeTeam)}<span class="rec">${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）</span></span></div>
+  <div class="bar"><div class="a" style="width:${pa}%">${esc(g.awayTeam)} ${pa}%</div><div class="h" style="width:${ph}%">${ph}% ${esc(g.homeTeam)}</div></div>
+  <div class="probs">市場勝率 ${g.marketProbAway}% / ${g.marketProbHome}%・模型勝率 ${g.modelProbAway}% / ${g.modelProbHome}%・綜合勝率 ${g.winProbAway}% / ${g.winProbHome}%${adj?`・<b>即時調整後 ${pa}% / ${ph}%（原因見變化紀錄）</b>`:''}</div>
+  <div style="margin:8px 0"><span class="badge ${g.isPass?'lean':'pick'}">${g.tier==='完全觀望'?'完全觀望・建議沒下注（傾向 '+esc(g.pickTeam)+' 贏）':(g.isPass?'傾向 ':'👉 下 ')+esc(g.pickTeam)+' 贏'+(g.isPass?'（沒把握）':'')}</span>
+  <span class="badge risk-${esc(g.risk)}">${esc(g.risk)}風險</span><span class="badge lean">信心${esc(g.confidence)}</span>
+  ${g.upset?`<span class="badge upset">⭐ 翻盤選 ${esc(g.upset.team)} ${esc(g.upset.odds)}・翻盤率${g.upset.prob}%</span>`:''}</div>
+  <div class="reason">${esc(g.reason)}</div>
+  <details><summary>📋 完整分析（點開縮放）</summary>
+   <p class="reason"><b>球員狀態：</b>${esc(g.playerStatus||'未提供')}</p>
+   <p class="reason"><b>Edge：</b>${esc(g.edge||'未提供')}</p>
+   <p class="reason"><b>EV／翻盤：</b>${esc(g.ev||'未提供')}</p>
+   <p class="reason"><b>戰績與淨勝分：</b>${esc(g.awayTeam)} ${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）；${esc(g.homeTeam)} ${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）。戰績好但淨勝分小＝贏得險、勝率下修；戰績差但淨勝分不差＝被低估。</p>
+   <p class="reason"><b>對位與細節：</b>${esc(g.detail||'')}</p>
+  </details>
+  <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${b&&b.result?`・結果：${esc(b.result)} 贏`:''}</div>
+   <div class="betrow">
+    <button class="betbtn ${b&&b.team===g.awayTeam?'sel':''}" onclick="setBet(${i},'away')">${esc(g.awayTeam)}<small>賠率 ${esc(g.moneylineAway)}</small></button>
+    <button class="betbtn ${b&&b.team===g.homeTeam?'sel':''}" onclick="setBet(${i},'home')">${esc(g.homeTeam)}<small>賠率 ${esc(g.moneylineHome)}</small></button>
+    <button class="betbtn ${b&&b.noBet?'sel-nobet':''}" onclick="setBet(${i},'nobet')">沒有下注<small>跳過這場</small></button>
+   </div>
+   <div class="stakerow"><span class="probs">金額（萬）</span>
+    <input type="number" min="0" step="1" inputmode="decimal" value="${b&&b.stake?b.stake:''}" onchange="setStake(${i},this.value)" placeholder="0">
+    ${[5,10,20,50].map(v=>`<button class="quick" onclick="setStake(${i},${v})">${v}萬</button>`).join('')}
+    ${b?`<button class="quick" onclick="clearBet(${i})">取消記錄</button>`:''}
+   </div></div></div>`;}).join('');
+ renderRecord();
+}
+function setBet(i,side){const g=DATA.games[i],k=gameKey(g),bets=loadBets();const old=bets[k]||{};
+ if(side==='nobet')bets[k]={...old,gameDateUs:DATA.gameDateUs,awayTeam:g.awayTeam,homeTeam:g.homeTeam,noBet:true,team:null,ts:Date.now()};
+ else{const team=side==='away'?g.awayTeam:g.homeTeam;
+  bets[k]={...old,gameDateUs:DATA.gameDateUs,awayTeam:g.awayTeam,homeTeam:g.homeTeam,noBet:false,team,odds:side==='away'?g.moneylineAway:g.moneylineHome,ts:Date.now()};}
+ saveBets(bets);renderGames();}
+function setStake(i,v){const g=DATA.games[i],k=gameKey(g),bets=loadBets();if(!bets[k])bets[k]={gameDateUs:DATA.gameDateUs,awayTeam:g.awayTeam,homeTeam:g.homeTeam,noBet:false,team:null};
+ bets[k].stake=parseFloat(v)||0;saveBets(bets);renderGames();}
+function clearBet(i){const bets=loadBets();delete bets[gameKey(DATA.games[i])];saveBets(bets);renderGames();}
+function renderRank(){
+ const ups=DATA.upsetCandidates||[];
+ document.getElementById('rank').innerHTML=`<h3 style="margin-top:0">🏆 最佳預測排名</h3>
+ <p class="reason">${(DATA.bestRankingDetail||DATA.bestRanking||[]).map(esc).join('<br>')}</p>
+ <p class="probs">勝率最高不等於最值得選，賠率太低時 EV 可能為負。</p>
+ <h3>⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格翻盤候選（Edge／EV 未達門檻，不硬湊）'}</p>
+ <p class="probs">${esc(DATA.note||'')}</p>`;
+}
+function renderLog(){
+ let log=[];try{log=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
+ const today=log.filter(x=>x.date===DATA.gameDateUs);
+ document.getElementById('changelog').innerHTML=`<h3 style="margin-top:0">🕐 即時變化紀錄（17:00～24:00）</h3>
+ <p class="probs">基礎預測：${esc(DATA.edition)}・更新 ${esc(DATA.updatedAt)}。期間抓到賠率／比分變化才調整並記錄原因；沒有變化就不亂改。</p>
+ ${today.length?today.map(x=>`<p class="log">・${esc(x.time)} ${esc(x.text)}</p>`).join(''):'<p class="reason">目前尚無即時變化，顯示基礎預測。</p>'}`;
+}
+function addLog(text){let log=[];try{log=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
+ if(log.some(x=>x.date===DATA.gameDateUs&&x.text===text))return;
+ log.push({date:DATA.gameDateUs,time:new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}),text});
+ localStorage.setItem(LOGKEY,JSON.stringify(log.slice(-100)));renderLog();}
+function implied(o){return o<0?Math.abs(o)/(Math.abs(o)+100)*100:100/(o+100)*100;}
+async function loadLive(){
+ try{
+  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?t='+Date.now());
+  const d=await r.json();const games=[];
+  (d.events||[]).forEach(e=>{const c=e.competitions[0],t={};c.competitors.forEach(x=>t[x.homeAway]=x);
+   games.push({away:t.away.team.displayName,awayScore:t.away.score,home:t.home.team.displayName,homeScore:t.home.score,detail:e.status.type.detail,state:e.status.type.state,odds:(c.odds&&c.odds[0])||null});});
+  document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">更新 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'・來源 ESPN 公開比分・每 60 秒自動更新</p>'+(games.length?games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
+  if(!DATA)return;let changed=false;const bets=loadBets();let betChanged=false;
+  DATA.games.forEach(g=>{const k=gameKey(g);
+   const m=games.find(x=>x.away.includes(EN[g.awayTeam]||'@@')&&x.home.includes(EN[g.homeTeam]||'@@'));
+   if(!m)return;
+   if(m.state!=='pre'){liveInfo[k]=m.awayScore+'-'+m.homeScore+' '+m.detail;changed=true;}
+   if(m.state==='post'&&parseInt(m.awayScore)!==parseInt(m.homeScore)){const winner=parseInt(m.awayScore)>parseInt(m.homeScore)?g.awayTeam:g.homeTeam;
+    if(bets[k]&&bets[k].result!==winner){bets[k].result=winner;betChanged=true;}}
+   // ESPN 獨贏賠率變化 -> 小幅調整顯示勝率並記錄原因（用 moneyLine 欄位，details 是讓分字串不可用）
+   const ml=m.odds&&((g.pickTeam===g.homeTeam?m.odds.homeTeamOdds:m.odds.awayTeamOdds)||{}).moneyLine;
+   if(ml!=null&&m.state==='pre'){const liveFav=parseInt(ml);
+    const baseFav=g.pickTeam===g.homeTeam?oddsNum(g.moneylineHome):oddsNum(g.moneylineAway);
+    if(baseFav!=null&&Math.abs(liveFav-baseFav)>=15){
+     const dMarket=implied(liveFav)-implied(baseFav);
+     const adjPick=Math.max(-3,Math.min(3,Math.round(dMarket*0.3*10)/10));
+     const adjAway=g.pickTeam===g.awayTeam?adjPick:-adjPick;
+     if(liveAdj[k]!==adjAway){liveAdj[k]=adjAway;changed=true;
+      addLog(`${g.awayTeam}@${g.homeTeam}：ESPN 即時獨贏賠率 ${liveFav>0?'+':''}${liveFav}，與基礎版 ${g.pickTeam} ${baseFav>0?'+':''}${baseFav} 不同，市場隱含勝率變化 ${dMarket>0?'+':''}${dMarket.toFixed(1)}pp，綜合勝率小幅調整 ${adjPick>0?'+':''}${adjPick}pp（${g.pickTeam} 方向）。原因：賠率移動，可能來自傷兵／先發／市場資金，基礎推薦不變。`);}}}
+  });
+  if(betChanged)saveBets(bets);
+  if(changed||betChanged)renderGames();
+ }catch(e){
+  try{const l=await (await fetch('data/live.json?t='+Date.now())).json();
+   document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">即時抓取失敗，顯示備份資料・更新 '+esc(l.updatedAt)+'・勝率維持基礎預測不調整</p>'+(l.games.length?l.games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
+  }catch(e2){document.getElementById('live').textContent='即時比分載入失敗，勝率維持基礎預測';}
+ }
+}
+async function loadPred(){
+ try{let d;try{d=await (await fetch('https://peachray.github.io/nba-predictions-pwa/data/predictions.json?t='+Date.now())).json();}catch(e0){d=await (await fetch('data/predictions.json?t='+Date.now())).json();}
+  const isNew=!DATA||DATA.updatedAt!==d.updatedAt;DATA=d;
+  document.getElementById('meta').textContent=`美國 ${d.gameDateUs} 賽事・${d.edition}・更新 ${d.updatedAt}・${d.deadlineNote}`;
+  if(isNew){renderGames();renderRank();renderLog();}
+ }catch(e){if(!DATA)document.getElementById('meta').textContent='資料載入失敗，請稍後重新整理';}
+}
+loadPred().then(loadLive);
+setInterval(loadLive,60000);setInterval(loadPred,300000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.peachray.nbapredictions",
+  "appName": "NBA預測",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
