@@ -98,6 +98,7 @@ function renderGames(){
    <p class="reason"><b>Edge：</b>${esc(g.edge||'未提供')}</p>
    <p class="reason"><b>EV／翻盤：</b>${esc(g.ev||'未提供')}</p>
    <p class="reason"><b>戰績與淨勝分：</b>${esc(g.awayTeam)} ${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）；${esc(g.homeTeam)} ${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）。戰績好但淨勝分小＝贏得險、勝率下修；戰績差但淨勝分不差＝被低估。</p>
+   <p class="reason"><b>攻防強制欄位（V2.1）：</b>${esc(g.defense||'本版尚未列入；17:00 起每場列雙方 ORtg/DRtg/TOV%/DREB%（賽季/近10），未取得標示。')}</p>
    <p class="reason"><b>對位與細節：</b>${esc(g.detail||'')}</p>
   </details>
   <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${b&&b.result?`・結果：${esc(b.result)} 贏`:''}</div>
