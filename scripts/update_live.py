@@ -21,7 +21,11 @@ try:
         })
     payload = {"updatedAt": now, "source": "ESPN public scoreboard", "games": games, "error": None}
 except Exception as ex:
-    payload = {"updatedAt": now, "source": "ESPN public scoreboard", "games": [], "error": str(ex)[:200]}
+    prev = {}
+    try: prev = json.load(open(out, encoding="utf-8"))
+    except Exception: prev = {}
+    payload = {"updatedAt": prev.get("updatedAt", now), "source": "ESPN public scoreboard",
+               "games": prev.get("games", []), "error": str(ex)[:200], "errorAt": now}
 with open(out, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=2)
 print(payload["updatedAt"], len(payload["games"]), payload["error"])

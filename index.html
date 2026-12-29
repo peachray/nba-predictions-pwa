@@ -14,8 +14,9 @@ h1{font-size:24px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px;margin-bott
 .time{color:#94a3b8;font-size:13px}.teams{display:flex;justify-content:space-between;align-items:flex-start;margin:8px 0;gap:8px}
 .team{font-size:20px;font-weight:700}.rec{display:block;font-size:12px;color:#94a3b8;font-weight:400;margin-top:2px}
 .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
-.bar .a{background:#38bdf8;color:#082f49;display:flex;align-items:center;justify-content:center;transition:width .5s}
-.bar .h{background:#f59e0b;color:#451a03;display:flex;align-items:center;justify-content:center;transition:width .5s}
+.bar .a{background:#38bdf8;color:#082f49;display:flex;align-items:center;justify-content:center;transition:width .5s;white-space:nowrap;overflow:hidden}
+.bar .h{background:#f59e0b;color:#451a03;display:flex;align-items:center;justify-content:center;transition:width .5s;white-space:nowrap;overflow:hidden}
+@media(max-width:520px){.bar{font-size:11px}.stats{grid-template-columns:repeat(2,1fr)}}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
 .pick{background:#22c55e;color:#052e16}.lean{background:#475569;color:#e2e8f0}
 .risk-低{background:#14532d;color:#86efac}.risk-中{background:#713f12;color:#fde68a}.risk-高{background:#7f1d1d;color:#fecaca}
@@ -57,7 +58,7 @@ const loadBets=()=>{try{return JSON.parse(localStorage.getItem(BETKEY))||{}}catc
 const saveBets=b=>localStorage.setItem(BETKEY,JSON.stringify(b));
 const gameKey=g=>DATA.gameDateUs+'|'+g.awayTeam+'@'+g.homeTeam;
 const fmtM=v=>(v>0?'+':'')+v;
-function tagOf(g,b){if(!b)return['未記錄','tag-none'];if(b.noBet)return['沒下注','tag-nobet'];
+function tagOf(g,b){if(!b||(!b.noBet&&!b.team))return['未記錄','tag-none'];if(b.noBet)return['沒下注','tag-nobet'];
  if(g.upset&&b.team===g.upset.team)return['翻盤','tag-upset'];
  if(b.team===g.pickTeam)return['跟單','tag-follow'];return['自選','tag-self'];}
 function oddsNum(s){const n=parseFloat(String(s).replace('+',''));return isNaN(n)?null:n;}
@@ -65,7 +66,7 @@ function profit(b){if(!b||b.noBet||!b.result||!b.stake)return 0;const o=oddsNum(
  if(b.result!==b.team)return -b.stake;if(o==null)return 0;return b.stake*(o>0?o/100:100/Math.abs(o));}
 function renderRecord(){
  const bets=loadBets(),list=Object.values(bets);
- const placed=list.filter(b=>!b.noBet),nobet=list.filter(b=>b.noBet).length;
+ const placed=list.filter(b=>!b.noBet&&b.team),nobet=list.filter(b=>b.noBet).length;
  const settled=placed.filter(b=>b.result),wins=settled.filter(b=>b.result===b.team).length;
  const pnl=settled.reduce((s,b)=>s+profit(b),0),pending=placed.length-settled.length;
  const today=DATA?list.filter(b=>b.gameDateUs===DATA.gameDateUs):[];
@@ -87,8 +88,8 @@ function renderGames(){
   <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・獨贏賠率 客 ${esc(g.moneylineAway)} / 主 ${esc(g.moneylineHome)}${li?`・<b>${esc(li)}</b>`:''}</div>
   <div class="teams"><span class="team">${esc(g.awayTeam)}<span class="rec">${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）</span></span><span>@</span>
   <span class="team" style="text-align:right">${esc(g.homeTeam)}<span class="rec">${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）</span></span></div>
-  <div class="bar"><div class="a" style="width:${pa}%">${esc(g.awayTeam)} ${pa}%</div><div class="h" style="width:${ph}%">${ph}% ${esc(g.homeTeam)}</div></div>
-  <div class="probs">市場勝率 ${g.marketProbAway}% / ${g.marketProbHome}%・模型勝率 ${g.modelProbAway}% / ${g.modelProbHome}%・綜合勝率 ${g.winProbAway}% / ${g.winProbHome}%${adj?`・<b>市場觀察（非正式預測）：賠率移動約 ${adj>0?'+':''}${adj}pp（客隊方向），鎖定勝率不變，原因見變化紀錄</b>`:''}</div>
+  <div class="bar"><div class="a" style="width:${pa}%">${pa<22?pa+'%':esc(g.awayTeam)+' '+pa+'%'}</div><div class="h" style="width:${ph}%">${ph<22?ph+'%':ph+'% '+esc(g.homeTeam)}</div></div>
+  <div class="probs">市場勝率 ${g.marketProbAway}% / ${g.marketProbHome}%・模型勝率 ${g.modelProbAway}% / ${g.modelProbHome}%・綜合勝率 ${g.winProbAway}% / ${g.winProbHome}%${adj?`・<b>市場觀察（非正式預測）：賠率移動約 ${adj>0?'+':''}${adj}pp（客隊方向），正式勝率不變，原因見變化紀錄</b>`:''}</div>
   <div style="margin:8px 0"><span class="badge ${g.isPass?'lean':'pick'}">${g.tier==='完全觀望'?'完全觀望・建議沒下注（傾向 '+esc(g.pickTeam)+' 贏）':(g.isPass?'傾向 ':'👉 下 ')+esc(g.pickTeam)+' 贏'+(g.isPass?'（沒把握）':'')}</span>
   <span class="badge risk-${esc(g.risk)}">${esc(g.risk)}風險</span><span class="badge lean">信心${esc(g.confidence)}</span>
   ${g.upset?`<span class="badge upset">⭐ 翻盤選 ${esc(g.upset.team)} ${esc(g.upset.odds)}・翻盤率${g.upset.prob}%</span>`:''}</div>
@@ -127,7 +128,7 @@ function renderRank(){
  document.getElementById('rank').innerHTML=`<h3 style="margin-top:0">🏆 最佳預測排序（非競賽排名）</h3>
  <p class="reason">${(DATA.bestRankingDetail||DATA.bestRanking||[]).map(esc).join('<br>')}</p>
  <p class="probs">勝率最高不等於最值得選，賠率太低時 EV 可能為負。</p>
- <h3>⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格翻盤候選（Edge／EV 未達門檻，不硬湊）'}</p>
+ <h3>⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>typeof u==='string'?esc(u):`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格翻盤候選（Edge／EV 未達門檻，不硬湊）'}</p>
  <p class="probs">${esc(DATA.note||'')}</p>`;
 }
 function renderLog(){
@@ -156,16 +157,17 @@ async function loadLive(){
    if(m.state!=='pre'){liveInfo[k]=m.awayScore+'-'+m.homeScore+' '+m.detail;changed=true;}
    if(m.state==='post'&&parseInt(m.awayScore)!==parseInt(m.homeScore)){const winner=parseInt(m.awayScore)>parseInt(m.homeScore)?g.awayTeam:g.homeTeam;
     if(bets[k]&&bets[k].result!==winner){bets[k].result=winner;betChanged=true;}}
-   // ESPN 獨贏賠率變化 -> 只列市場觀察（實際隱含勝率移動，不縮放不封頂），鎖定勝率不覆蓋（用 moneyLine 欄位，details 是讓分字串不可用）
-   const ml=m.odds&&((g.pickTeam===g.homeTeam?m.odds.homeTeamOdds:m.odds.awayTeamOdds)||{}).moneyLine;
-   if(ml!=null&&m.state==='pre'){const liveFav=parseInt(ml);
-    const baseFav=g.pickTeam===g.homeTeam?oddsNum(g.moneylineHome):oddsNum(g.moneylineAway);
-    if(baseFav!=null&&Math.abs(liveFav-baseFav)>=15){
-     const dMarket=implied(liveFav)-implied(baseFav);
-     const adjPick=Math.round(dMarket*10)/10;
-     const adjAway=g.pickTeam===g.awayTeam?adjPick:-adjPick;
+   // ESPN 獨贏賠率變化 -> 只列市場觀察（雙方去水後市場勝率差，不縮放不封頂），正式勝率不覆蓋（用 moneyLine 欄位，details 是讓分字串不可用）
+   const mlA=m.odds&&((m.odds.awayTeamOdds)||{}).moneyLine, mlH=m.odds&&((m.odds.homeTeamOdds)||{}).moneyLine;
+   if(mlA!=null&&mlH!=null&&m.state==='pre'){
+    const ia=implied(parseInt(mlA)), ih=implied(parseInt(mlH));
+    const liveMarketAway=ia/(ia+ih)*100;
+    const adjAway=Math.round((liveMarketAway-g.marketProbAway)*10)/10;
+    if(Math.abs(adjAway)>=1){
      if(liveAdj[k]!==adjAway){liveAdj[k]=adjAway;changed=true;
-      addLog(`${g.awayTeam}@${g.homeTeam}：ESPN 即時獨贏賠率 ${liveFav>0?'+':''}${liveFav}，與基礎版 ${g.pickTeam} ${baseFav>0?'+':''}${baseFav} 不同，市場隱含勝率變化 ${dMarket>0?'+':''}${dMarket.toFixed(1)}pp，市場觀察變動 ${adjPick>0?'+':''}${adjPick}pp（${g.pickTeam} 方向）。原因：賠率移動，可能來自傷兵／先發／市場資金；22:00 鎖定勝率與正式推薦不變、不重新發布。`);}}}
+      const locked=String(DATA.edition).includes('22:00');
+      addLog(`${g.awayTeam}@${g.homeTeam}：ESPN 即時獨贏賠率 客 ${parseInt(mlA)>0?'+':''}${parseInt(mlA)}／主 ${parseInt(mlH)>0?'+':''}${parseInt(mlH)}，去水市場勝率（客隊）${liveMarketAway.toFixed(1)}%，較基礎版 ${g.marketProbAway}% 變化 ${adjAway>0?'+':''}${adjAway}pp，市場觀察（非正式預測）。原因未查證（可能傷兵／先發／市場資金）；${locked?'22:00 鎖定勝率與正式推薦不變、不重新發布':'17:00 初步版勝率不即時覆蓋，22:00 最終版再依 market_check 評估'}。`);}}
+    else if(k in liveAdj){delete liveAdj[k];changed=true;}}
   });
   if(betChanged)saveBets(bets);
   if(changed||betChanged)renderGames();
