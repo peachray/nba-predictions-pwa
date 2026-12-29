@@ -40,10 +40,16 @@ details .reason{margin:6px 0}details b{color:#e2e8f0}
 .pos{color:#4ade80}.neg{color:#f87171}
 .log{font-size:13px;line-height:1.8;color:#cbd5e1}
 footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
+.jumpnav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:#0f172a;scrollbar-width:none}
+.jumpnav::-webkit-scrollbar{display:none}
+.jumpbtn{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.jumpbtn:active{background:#334155}
+.card{scroll-margin-top:64px}
 </style></head><body><div class="wrap">
 <h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
 <div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／22:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。22:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
 <div class="section" id="myrecord" style="margin-top:0"></div>
+<nav class="jumpnav" id="jumpnav" aria-label="快速跳轉到各場"></nav>
 <div class="grid" id="games" style="margin-top:14px"></div>
 <div class="section" id="rank"></div>
 <div class="section" id="live">即時比分載入中…</div>
@@ -93,11 +99,12 @@ function summaryOf(g){
 }
 function renderGames(){
  const bets=loadBets();
+ document.getElementById('jumpnav').innerHTML=DATA.games.map((g,i)=>`<button class="jumpbtn" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}</button>`).join('');
  document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
   const k=gameKey(g),b=bets[k],[tag,cls]=tagOf(g,b);
   const adj=liveAdj[k]||0, pa=g.winProbAway, ph=g.winProbHome; // 22:00鎖定勝率不覆蓋，adj只作市場觀察
   const li=liveInfo[k];
-  return `<div class="card">
+  return `<div class="card" id="game-${i}">
   <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・獨贏賠率 客 ${esc(g.moneylineAway)} / 主 ${esc(g.moneylineHome)}${li?`・<b>${esc(li)}</b>`:''}</div>
   <div class="teams"><span class="team">${esc(g.awayTeam)}<span class="rec">${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）</span></span><span>@</span>
   <span class="team" style="text-align:right">${esc(g.homeTeam)}<span class="rec">${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）</span></span></div>
