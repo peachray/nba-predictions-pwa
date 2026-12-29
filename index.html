@@ -47,14 +47,14 @@ footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
 .card{scroll-margin-top:64px}
 </style></head><body><div class="wrap">
 <!-- ui-v6 2026-12-29 jumpnav --><h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
-<div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／22:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。22:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
+<div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／23:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。23:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
 <div class="section" id="myrecord" style="margin-top:0"></div>
 <nav class="jumpnav" id="jumpnav" aria-label="快速跳轉到各場"></nav>
 <div class="grid" id="games" style="margin-top:14px"></div>
 <div class="section" id="rank"></div>
 <div class="section" id="live">即時比分載入中…</div>
 <div class="section" id="changelog"></div>
-<footer>勝率為分析估計，不保證命中。資料來源：Covers 賠率、TeamRankings、NBA 官方傷兵報告、CBS、RotoWire、Basketball-Reference、NBA.com Stats、ESPN 公開比分。每天 17:00 初步版、22:00 最終版更新（下注截止 24:00），同一連結直接生效。</footer>
+<footer>勝率為分析估計，不保證命中。資料來源：Covers 賠率、TeamRankings、NBA 官方傷兵報告、CBS、RotoWire、Basketball-Reference、NBA.com Stats、ESPN 公開比分。每天 17:00 初步版、23:00 最終版更新（下注截止 24:00），同一連結直接生效。</footer>
 </div><script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EN={'鵜鶘':'Pelicans','暴龍':'Raptors','騎士':'Cavaliers','塞爾提克':'Celtics','勇士':'Warriors','太陽':'Suns','灰狼':'Timberwolves','金塊':'Nuggets','熱火':'Heat','黃蜂':'Hornets','湖人':'Lakers','快艇':'Clippers','尼克':'Knicks','籃網':'Nets','公鹿':'Bucks','魔術':'Magic','老鷹':'Hawks','馬刺':'Spurs','活塞':'Pistons','拓荒者':'Trail Blazers','溜馬':'Pacers','雷霆':'Thunder','火箭':'Rockets','爵士':'Jazz','國王':'Kings','巫師':'Wizards','七六人':'76ers','76人':'76ers','公牛':'Bulls','灰熊':'Grizzlies','獨行俠':'Mavericks','小牛':'Mavericks'};
@@ -102,7 +102,7 @@ function renderGames(){
  document.getElementById('jumpnav').innerHTML=DATA.games.map((g,i)=>`<button class="jumpbtn" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}</button>`).join('');
  document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
   const k=gameKey(g),b=bets[k],[tag,cls]=tagOf(g,b);
-  const adj=liveAdj[k]||0, pa=g.winProbAway, ph=g.winProbHome; // 22:00鎖定勝率不覆蓋，adj只作市場觀察
+  const adj=liveAdj[k]||0, pa=g.winProbAway, ph=g.winProbHome; // 23:00鎖定勝率不覆蓋，adj只作市場觀察
   const li=liveInfo[k];
   return `<div class="card" id="game-${i}">
   <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・獨贏賠率 客 ${esc(g.moneylineAway)} / 主 ${esc(g.moneylineHome)}${li?`・<b>${esc(li)}</b>`:''}</div>
@@ -156,7 +156,7 @@ function renderLog(){
  let log=[];try{log=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
  const today=log.filter(x=>x.date===DATA.gameDateUs);
  document.getElementById('changelog').innerHTML=`<h3 style="margin-top:0">🕐 即時變化紀錄（17:00～24:00）</h3>
- <p class="probs">基礎預測：${esc(DATA.edition)}・更新 ${esc(DATA.updatedAt)}。22:00 鎖定勝率不覆蓋；期間賠率變化只記市場觀察與原因，沒有變化就不亂改。</p>
+ <p class="probs">基礎預測：${esc(DATA.edition)}・更新 ${esc(DATA.updatedAt)}。23:00 鎖定勝率不覆蓋；期間賠率變化只記市場觀察與原因，沒有變化就不亂改。</p>
  ${today.length?today.map(x=>`<p class="log">・${esc(x.time)} ${esc(x.text)}</p>`).join(''):'<p class="reason">目前尚無即時變化，顯示基礎預測。</p>'}`;
 }
 function addLog(text){let log=[];try{log=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
@@ -186,8 +186,8 @@ async function loadLive(){
     const adjAway=Math.round((liveMarketAway-g.marketProbAway)*10)/10;
     if(Math.abs(adjAway)>=1){
      if(liveAdj[k]!==adjAway){liveAdj[k]=adjAway;changed=true;
-      const locked=String(DATA.edition).includes('22:00');
-      addLog(`${g.awayTeam}@${g.homeTeam}：ESPN 即時獨贏賠率 客 ${parseInt(mlA)>0?'+':''}${parseInt(mlA)}／主 ${parseInt(mlH)>0?'+':''}${parseInt(mlH)}，去水市場勝率（客隊）${liveMarketAway.toFixed(1)}%，較基礎版 ${g.marketProbAway}% 變化 ${adjAway>0?'+':''}${adjAway}pp，市場觀察（非正式預測）。原因未查證（可能傷兵／先發／市場資金）；${locked?'22:00 鎖定勝率與正式推薦不變、不重新發布':'17:00 初步版勝率不即時覆蓋，22:00 最終版再依 market_check 評估'}。`);}}
+      const locked=(String(DATA.edition).includes('23:00')||String(DATA.edition).includes('22:00'));
+      addLog(`${g.awayTeam}@${g.homeTeam}：ESPN 即時獨贏賠率 客 ${parseInt(mlA)>0?'+':''}${parseInt(mlA)}／主 ${parseInt(mlH)>0?'+':''}${parseInt(mlH)}，去水市場勝率（客隊）${liveMarketAway.toFixed(1)}%，較基礎版 ${g.marketProbAway}% 變化 ${adjAway>0?'+':''}${adjAway}pp，市場觀察（非正式預測）。原因未查證（可能傷兵／先發／市場資金）；${locked?'23:00 鎖定勝率與正式推薦不變、不重新發布':'17:00 初步版勝率不即時覆蓋，23:00 最終版再依 market_check 評估'}。`);}}
     else if(k in liveAdj){delete liveAdj[k];changed=true;}}
   });
   if(betChanged)saveBets(bets);
