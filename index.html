@@ -78,6 +78,19 @@ function renderRecord(){
  <div class="stat"><div class="n">${nobet}</div><div class="l">沒下注場</div></div></div>
  <p class="probs">今日已記錄 ${today.length} 場。點下方每場的隊伍即可下注，可改選、取消或標沒下注；金額單位：萬支票。</p>`;
 }
+// 卡片只顯示 2-3 句總結（結論理由＋風險已由徽章標示＋翻盤句）；整段 reason 收進「完整分析」折疊區，避免冗長重複（2026-12-29 Ray 要求）
+function summaryOf(g){
+ if(g.summary)return g.summary;
+ let r=String(g.reason||'').replace(/^(低|中|高)風險(・傾向)?。/,'');
+ let cut=r.length;
+ ['強制四項','【','三種勝率','休息：','本季交手','裁判'].forEach(m=>{const i=r.indexOf(m);if(i>0)cut=Math.min(cut,i);});
+ let s=r.slice(0,cut).trim();
+ const sents=s.split('。').filter(x=>x.trim());
+ if(sents.length>2)s=sents.slice(0,2).join('。')+'。';
+ if(s.length>170)s=s.slice(0,170).trim()+'…';
+ if(g.upset)s+=` ⭐翻盤選${g.upset.team} ${g.upset.odds}，翻盤率${g.upset.prob}%、EV ${g.upset.ev>0?'+':''}${g.upset.ev}%。`;
+ return s;
+}
 function renderGames(){
  const bets=loadBets();
  document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
@@ -93,14 +106,15 @@ function renderGames(){
   <div style="margin:8px 0"><span class="badge ${g.isPass?'lean':'pick'}">${g.tier==='完全觀望'?'完全觀望・建議沒下注（傾向 '+esc(g.pickTeam)+' 贏）':(g.isPass?'傾向 ':'👉 下 ')+esc(g.pickTeam)+' 贏'+(g.isPass?'（沒把握）':'')}</span>
   <span class="badge risk-${esc(g.risk)}">${esc(g.risk)}風險</span><span class="badge lean">信心${esc(g.confidence)}</span>
   ${g.upset?`<span class="badge upset">⭐ 翻盤選 ${esc(g.upset.team)} ${esc(g.upset.odds)}・翻盤率${g.upset.prob}%</span>`:''}</div>
-  <div class="reason">${esc(g.reason)}</div>
+  <div class="reason">${esc(summaryOf(g))}</div>
   <details><summary>📋 完整分析（點開縮放）</summary>
+   <p class="reason"><b>分析全文：</b>${esc(g.reason)}</p>
    <p class="reason"><b>球員狀態：</b>${esc(g.playerStatus||'未提供')}</p>
    <p class="reason"><b>Edge：</b>${esc(g.edge||'未提供')}</p>
    <p class="reason"><b>EV／翻盤：</b>${esc(g.ev||'未提供')}</p>
    <p class="reason"><b>戰績與淨勝分：</b>${esc(g.awayTeam)} ${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）；${esc(g.homeTeam)} ${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）。戰績好但淨勝分小＝贏得險、勝率下修；戰績差但淨勝分不差＝被低估。</p>
    <p class="reason"><b>攻防強制欄位（V2.1）：</b>${esc(g.defense||'本版尚未列入；17:00 起每場列雙方 ORtg/DRtg/TOV%/DREB%（賽季/近10），未取得標示。')}</p>
-   <p class="reason"><b>對位與細節：</b>${esc(g.detail||'')}</p>
+   ${g.detail&&!String(g.reason||'').includes(String(g.detail).slice(0,40))?`<p class="reason"><b>對位與細節：</b>${esc(g.detail)}</p>`:''}
   </details>
   <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${b&&b.result?`・結果：${esc(b.result)} 贏`:''}</div>
    <div class="betrow">
