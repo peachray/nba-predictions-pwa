@@ -46,7 +46,7 @@ footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
 .jumpbtn:active{background:#334155}
 .card{scroll-margin-top:64px}
 </style></head><body><div class="wrap">
-<h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
+<!-- ui-v6 2026-12-29 jumpnav --><h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
 <div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／22:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。22:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
 <div class="section" id="myrecord" style="margin-top:0"></div>
 <nav class="jumpnav" id="jumpnav" aria-label="快速跳轉到各場"></nav>
@@ -193,13 +193,13 @@ async function loadLive(){
   if(betChanged)saveBets(bets);
   if(changed||betChanged)renderGames();
  }catch(e){
-  try{const l=await (await fetch('data/live.json?t='+Date.now())).json();
+  try{const l=await (await fetch('https://peachray.github.io/nba-predictions-pwa/data/live.json?t='+Date.now())).json();
    document.getElementById('live').innerHTML='<h3 style="margin-top:0">🔴 即時比分</h3><p class="probs">即時抓取失敗，顯示備份資料・更新 '+esc(l.updatedAt)+'・勝率維持基礎預測不調整</p>'+(l.games.length?l.games.map(g=>'<p class="reason">'+esc(g.away)+' '+esc(g.awayScore)+' @ '+esc(g.homeScore)+' '+esc(g.home)+'（'+esc(g.detail)+'）</p>').join(''):'<p class="reason">目前無賽事資料</p>');
   }catch(e2){document.getElementById('live').textContent='即時比分載入失敗，勝率維持基礎預測';}
  }
 }
 async function loadPred(){
- try{const d=await (await fetch('data/predictions.json?t='+Date.now())).json();
+ try{const d=await (await fetch('https://peachray.github.io/nba-predictions-pwa/data/predictions.json?t='+Date.now())).json();
   const isNew=!DATA||DATA.updatedAt!==d.updatedAt;DATA=d;
   document.getElementById('meta').textContent=`美國 ${d.gameDateUs} 賽事・${d.edition}・更新 ${d.updatedAt}・${d.deadlineNote}`;
   if(isNew){renderGames();renderRank();renderLog();}
@@ -207,5 +207,5 @@ async function loadPred(){
 }
 loadPred().then(loadLive);
 setInterval(loadLive,60000);setInterval(loadPred,300000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=6').then(r=>r.update()).catch(()=>{})}
 </script></body></html>
