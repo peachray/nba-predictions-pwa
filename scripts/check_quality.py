@@ -41,11 +41,11 @@ for i, g in enumerate(d.get("games", [])):
         if k in g and not (isinstance(g[k], (int, float)) and 0 <= g[k] <= 100):
             errs.append(f"game{i} {k} 超出 0-100：{g[k]}")
 
-# 三勝率一致性：市場勝率須等於獨贏賠率去水；公開資料不得含讓分欄位；版次須為現行 17:00/22:00
+# 三勝率一致性：市場勝率須等於獨贏賠率去水；公開資料不得含讓分欄位；版次須為現行 17:00/23:00
 def _imp(o):
     o=int(o); return abs(o)/(abs(o)+100)*100 if o<0 else 100/(o+100)*100
-if not any(x in str(d.get("edition","")) for x in ("17:00","22:00")):
-    errs.append(f"edition 非現行版次 17:00/22:00：{d.get('edition')}")
+if not any(x in str(d.get("edition","")) for x in ("17:00","23:00")):
+    errs.append(f"edition 非現行版次 17:00/23:00：{d.get('edition')}")
 for i,g in enumerate(d.get("games",[])):
     for k in ("pickSpread","spreadOdds","spread","spreadAway","spreadHome"):
         if g.get(k) not in (None,""): errs.append(f"game{i} 公開資料含讓分欄位 {k}={g[k]}，純勝負制禁止")
