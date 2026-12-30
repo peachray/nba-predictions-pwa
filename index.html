@@ -45,13 +45,15 @@ footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
 .jumpbtn{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .jumpbtn:active{background:#334155}
 .card{scroll-margin-top:64px}
+#rank{scroll-margin-top:64px}
+.jumpbtn.rankbtn{border-color:#eab308;color:#fde68a}
 </style></head><body><div class="wrap">
 <!-- ui-v6 2026-12-29 jumpnav --><h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
 <div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／23:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。23:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
 <div class="section" id="myrecord" style="margin-top:0"></div>
 <nav class="jumpnav" id="jumpnav" aria-label="快速跳轉到各場"></nav>
+<div class="section" id="rank" style="margin-top:0"></div>
 <div class="grid" id="games" style="margin-top:14px"></div>
-<div class="section" id="rank"></div>
 <div class="section" id="live">即時比分載入中…</div>
 <div class="section" id="changelog"></div>
 <footer>勝率為分析估計，不保證命中。資料來源：Covers 賠率、TeamRankings、NBA 官方傷兵報告、CBS、RotoWire、Basketball-Reference、NBA.com Stats、ESPN 公開比分。每天 17:00 初步版、23:00 最終版更新（下注截止 24:00），同一連結直接生效。</footer>
@@ -99,7 +101,7 @@ function summaryOf(g){
 }
 function renderGames(){
  const bets=loadBets();
- document.getElementById('jumpnav').innerHTML=DATA.games.map((g,i)=>`<button class="jumpbtn" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}</button>`).join('');
+ document.getElementById('jumpnav').innerHTML=`<button class="jumpbtn rankbtn" onclick="document.getElementById('rank').scrollIntoView({behavior:'smooth',block:'start'})">🏆 最佳預測排名</button>`+DATA.games.map((g,i)=>`<button class="jumpbtn" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}</button>`).join('');
  document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
   const k=gameKey(g),b=bets[k],[tag,cls]=tagOf(g,b);
   const adj=liveAdj[k]||0, pa=g.winProbAway, ph=g.winProbHome; // 23:00鎖定勝率不覆蓋，adj只作市場觀察
@@ -207,5 +209,5 @@ async function loadPred(){
 }
 loadPred().then(loadLive);
 setInterval(loadLive,60000);setInterval(loadPred,300000);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=6').then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=8').then(r=>r.update()).catch(()=>{})}
 </script></body></html>
