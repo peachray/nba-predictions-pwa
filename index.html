@@ -203,7 +203,7 @@ function addLog(text){let log=[];try{log=JSON.parse(localStorage.getItem(LOGKEY)
 function implied(o){return o<0?Math.abs(o)/(Math.abs(o)+100)*100:100/(o+100)*100;}
 async function loadLive(){
  try{
-  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?t='+Date.now());
+  const dq=DATA&&DATA.gameDateUs?'?dates='+String(DATA.gameDateUs).replace(/-/g,'')+'&':'?';const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard'+dq+'t='+Date.now());
   const d=await r.json();const games=[];
   (d.events||[]).forEach(e=>{const c=e.competitions[0],t={};c.competitors.forEach(x=>t[x.homeAway]=x);
    games.push({away:t.away.team.displayName,awayScore:t.away.score,home:t.home.team.displayName,homeScore:t.home.score,detail:e.status.type.detail,state:e.status.type.state,odds:(c.odds&&c.odds[0])||null});});
@@ -245,5 +245,5 @@ async function loadPred(){
 }
 loadPred().then(loadLive);
 setInterval(loadLive,60000);setInterval(loadPred,300000);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=10').then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=11').then(r=>r.update()).catch(()=>{})}
 </script></body></html>
