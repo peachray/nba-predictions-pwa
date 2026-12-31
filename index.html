@@ -184,7 +184,7 @@ function clearBet(i){const bets=loadBets();delete bets[gameKey(DATA.games[i])];s
 function renderRank(){
  const ups=DATA.upsetCandidates||[];
  document.getElementById('rank').innerHTML=`<h3 style="margin-top:0">🏆 最佳預測排序（非競賽排名）</h3>
- <p class="reason">${(DATA.bestRankingDetail||DATA.bestRanking||[]).map(esc).join('<br>')}</p>
+ <p class="reason">${(DATA.bestRankingDetail&&DATA.bestRankingDetail.length?DATA.bestRankingDetail:(DATA.bestRanking||[])).map((r,i)=>typeof r==='string'?esc(r):`${i+1}. ${esc(r.team)} ${r.winProb}%`).join('<br>')}</p>
  <p class="probs">勝率最高不等於最值得選，賠率太低時 EV 可能為負。</p>
  <h3>⭐ 翻盤候選</h3><p class="reason">${ups.length?ups.map((u,i)=>typeof u==='string'?esc(u):`${i+1}. ${esc(u.team)} ${esc(u.odds)}・翻盤率 ${u.prob}%・EV ${u.ev}%`).join('<br>'):'本批無合格翻盤候選（Edge／EV 未達門檻，不硬湊）'}</p>
  <p class="probs">${esc(DATA.note||'')}</p>`;

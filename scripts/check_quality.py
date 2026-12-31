@@ -56,6 +56,11 @@ for i,g in enumerate(d.get("games",[])):
     pickp=g.get("winProbAway") if g.get("pickTeam")==g.get("awayTeam") else g.get("winProbHome")
     if g.get("tier")=="明確推薦" and (g.get("isPass") or (pickp or 0)<58): errs.append(f"game{i} 明確推薦但 isPass/勝率<58 不一致")
     if g.get("tier") in ("傾向沒把握","完全觀望") and not g.get("isPass"): errs.append(f"game{i} {g.get('tier')} 但 isPass 非 true")
+for i, r in enumerate(d.get("bestRankingDetail", [])):
+    if not isinstance(r, dict) or not r.get("team") or not isinstance(r.get("winProb"), (int, float)):
+        errs.append(f"bestRankingDetail[{i}] 須為含 team/winProb 的物件：{r!r}")
+for i, r in enumerate(d.get("bestRanking", [])):
+    if not isinstance(r, str): errs.append(f"bestRanking[{i}] 須為字串：{r!r}")
 for w in warns: print("WARN", w)
 print("\n".join(errs) if errs else f"OK {len(d.get('games',[]))} games, quality check passed")
 sys.exit(1 if errs else 0)
