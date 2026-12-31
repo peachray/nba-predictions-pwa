@@ -51,6 +51,16 @@ footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
 .jumpbtn.nobet{border-color:#f59e0b;background:#713f12;color:#fff}
 .jumpbtn .betmark{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#22c55e;color:#052e16;font-size:12px;font-weight:800}
 .jumpbtn .betmark.nobetmark{background:#f59e0b;color:#451a03}
+.jumpbtn .betmark.finalmark{background:#e2e8f0;color:#0f172a}
+.jumpbtn .betmark.winmark{background:#22c55e;color:#052e16}
+.jumpbtn .betmark.losemark{background:#ef4444;color:#fff}
+.jumpbtn.final-win{border-color:#22c55e}.jumpbtn.final-lose{border-color:#ef4444}
+.badge.final{background:#e2e8f0;color:#0f172a}
+.badge.result-win{background:#22c55e;color:#052e16}
+.badge.result-lose{background:#ef4444;color:#fff}
+.badge.result-nobet{background:#f59e0b;color:#451a03}
+.badge.result-none{background:#475569;color:#e2e8f0}
+.finalrow{margin:8px 0 2px}
 </style></head><body><div class="wrap">
 <!-- ui-v6 2026-12-29 jumpnav --><h1>🏀 每日 NBA 賽事預測</h1><div class="sub" id="meta">載入中…</div>
 <div class="notice">⏰ <b>即時更新說明（17:00～24:00）</b>：預測以每日 17:00 初步版／23:00 最終版為基礎，期間本頁每 60 秒上網抓 ESPN 公開比分與賠率資料。23:00 最終版勝率永久鎖定、不覆蓋；之後賠率變化只另列<b>市場觀察值</b>（與鎖定勝率分開顯示，變動原因寫在下方「即時變化紀錄」），抓不到資料時照實標示、不捏造。下注截止前一天 24:00。<br>🎲 下注紀錄只存在<b>你自己的裝置</b>（瀏覽器本機），不上傳伺服器；朋友下朋友的、你下你的，互不干擾。</div>
@@ -65,7 +75,10 @@ footer{color:#64748b;font-size:12px;margin:20px 0;line-height:1.7}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EN={'鵜鶘':'Pelicans','暴龍':'Raptors','騎士':'Cavaliers','塞爾提克':'Celtics','勇士':'Warriors','太陽':'Suns','灰狼':'Timberwolves','金塊':'Nuggets','熱火':'Heat','黃蜂':'Hornets','湖人':'Lakers','快艇':'Clippers','尼克':'Knicks','籃網':'Nets','公鹿':'Bucks','魔術':'Magic','老鷹':'Hawks','馬刺':'Spurs','活塞':'Pistons','拓荒者':'Trail Blazers','溜馬':'Pacers','雷霆':'Thunder','火箭':'Rockets','爵士':'Jazz','國王':'Kings','巫師':'Wizards','七六人':'76ers','76人':'76ers','公牛':'Bulls','灰熊':'Grizzlies','獨行俠':'Mavericks','小牛':'Mavericks'};
 let DATA=null, liveAdj={}, liveInfo={};
-const BETKEY='nba-my-bets-v1', LOGKEY='nba-change-log-v1';
+const BETKEY='nba-my-bets-v1', LOGKEY='nba-change-log-v1', FINALKEY='nba-final-results-v1';
+// 已結束賽果：ESPN state=post 即時寫入並存本機，重新整理／隔天打開仍標記；predictions.json 的 resultWinner 為備援
+let liveFinal={};try{liveFinal=JSON.parse(localStorage.getItem(FINALKEY))||{}}catch(e){liveFinal={}}
+const saveFinal=()=>{try{const ks=Object.keys(liveFinal);if(ks.length>200)ks.slice(0,ks.length-200).forEach(k=>delete liveFinal[k]);localStorage.setItem(FINALKEY,JSON.stringify(liveFinal))}catch(e){}};
 const loadBets=()=>{try{return JSON.parse(localStorage.getItem(BETKEY))||{}}catch(e){return{}}};
 const saveBets=b=>localStorage.setItem(BETKEY,JSON.stringify(b));
 const gameKey=g=>DATA.gameDateUs+'|'+g.awayTeam+'@'+g.homeTeam;
@@ -76,6 +89,23 @@ function tagOf(g,b){if(!b||(!b.noBet&&!b.team))return['未記錄','tag-none'];if
 function oddsNum(s){const n=parseFloat(String(s).replace('+',''));return isNaN(n)?null:n;}
 function profit(b){if(!b||b.noBet||!b.result||!b.stake)return 0;const o=oddsNum(b.odds);
  if(b.result!==b.team)return -b.stake;if(o==null)return 0;return b.stake*(o>0?o/100:100/Math.abs(o));}
+// 賽後標記：已結束＋比分＋贏家，預測命中與「我下注贏輸」分開標明；沒下注／未記錄照實標
+function finalOf(g,b){const f=liveFinal[gameKey(g)];if(f&&f.winner)return f;
+ if(g.resultWinner)return{winner:g.resultWinner,awayScore:g.resultAwayScore,homeScore:g.resultHomeScore};
+ if(b&&b.result)return{winner:b.result};return null;}
+function finalBadges(g,b){const f=finalOf(g,b);if(!f)return'';
+ const score=(f.awayScore!=null&&f.homeScore!=null)?` ${esc(f.awayScore)}-${esc(f.homeScore)}`:'';
+ const pred=f.winner===g.pickTeam?`<span class="badge result-win">預測命中</span>`:`<span class="badge result-lose">預測未中</span>`;
+ let mine;
+ if(b&&b.noBet)mine=`<span class="badge result-nobet">⊘ 我沒下注</span>`;
+ else if(b&&b.team){const won=b.team===f.winner;const p=b.stake?profit({...b,result:f.winner}):0;
+  mine=`<span class="badge ${won?'result-win':'result-lose'}">${won?'✅ 我下'+esc(b.team)+' 贏了':'❌ 我下'+esc(b.team)+' 輸了'}${b.stake?`（${p>0?'+':''}${p.toFixed(1)}萬）`:''}</span>`;}
+ else mine=`<span class="badge result-none">未記錄下注</span>`;
+ return `<div class="finalrow"><span class="badge final">🏁 已結束${score}・${esc(f.winner)}贏</span>${pred}${mine}</div>`;}
+function finalJumpMark(g,b){const f=finalOf(g,b);if(!f)return['',''];
+ if(b&&b.noBet)return[` <span class="betmark nobetmark">🏁 沒下注</span>`,''];
+ if(b&&b.team)return b.team===f.winner?[` <span class="betmark winmark">🏁 贏</span>`,' final-win']:[` <span class="betmark losemark">🏁 輸</span>`,' final-lose'];
+ return[` <span class="betmark finalmark">🏁 已結束</span>`,''];}
 function renderRecord(){
  const bets=loadBets(),list=Object.values(bets);
  const placed=list.filter(b=>!b.noBet&&b.team),nobet=list.filter(b=>b.noBet).length;
@@ -105,13 +135,14 @@ function summaryOf(g){
 }
 function renderGames(){
  const bets=loadBets();
- document.getElementById('jumpnav').innerHTML=`<button class="jumpbtn rankbtn" onclick="document.getElementById('rank').scrollIntoView({behavior:'smooth',block:'start'})">🏆 最佳預測排名</button>`+DATA.games.map((g,i)=>{const b=bets[gameKey(g)];const mark=b&&b.noBet?`<span class="betmark nobetmark">⊘ 沒下注</span>`:b&&b.team?`<span class="betmark">✓ 下${esc(b.team)}${b.stake?` ${b.stake}萬`:''}</span>`:'';const cls=b&&b.noBet?' nobet':b&&b.team?' hasbet':'';return `<button class="jumpbtn${cls}" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}${mark}</button>`;}).join('');
+ document.getElementById('jumpnav').innerHTML=`<button class="jumpbtn rankbtn" onclick="document.getElementById('rank').scrollIntoView({behavior:'smooth',block:'start'})">🏆 最佳預測排名</button>`+DATA.games.map((g,i)=>{const b=bets[gameKey(g)];const mark=b&&b.noBet?`<span class="betmark nobetmark">⊘ 沒下注</span>`:b&&b.team?`<span class="betmark">✓ 下${esc(b.team)}${b.stake?` ${b.stake}萬`:''}</span>`:'';const cls=b&&b.noBet?' nobet':b&&b.team?' hasbet':'';const [fmark,fcls]=finalJumpMark(g,b);return `<button class="jumpbtn${cls}${fcls}" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}${mark}${fmark}</button>`;}).join('');
  document.getElementById('games').innerHTML=DATA.games.map((g,i)=>{
   const k=gameKey(g),b=bets[k],[tag,cls]=tagOf(g,b);
   const adj=liveAdj[k]||0, pa=g.winProbAway, ph=g.winProbHome; // 23:00鎖定勝率不覆蓋，adj只作市場觀察
   const li=liveInfo[k];
   return `<div class="card" id="game-${i}">
   <div class="time">台灣 ${esc(g.tipoffTaipei)} 開打・獨贏賠率 客 ${esc(g.moneylineAway)} / 主 ${esc(g.moneylineHome)}${li?`・<b>${esc(li)}</b>`:''}</div>
+  ${finalBadges(g,b)}
   <div class="teams"><span class="team">${esc(g.awayTeam)}<span class="rec">${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）</span></span><span>@</span>
   <span class="team" style="text-align:right">${esc(g.homeTeam)}<span class="rec">${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）</span></span></div>
   <div class="bar"><div class="a" style="width:${pa}%">${pa<22?pa+'%':esc(g.awayTeam)+' '+pa+'%'}</div><div class="h" style="width:${ph}%">${ph<22?ph+'%':ph+'% '+esc(g.homeTeam)}</div></div>
@@ -129,7 +160,7 @@ function renderGames(){
    <p class="reason"><b>攻防強制欄位（V2.1）：</b>${esc(g.defense||'本版尚未列入；17:00 起每場列雙方 ORtg/DRtg/TOV%/DREB%（賽季/近10），未取得標示。')}</p>
    ${g.detail&&!String(g.reason||'').includes(String(g.detail).slice(0,40))?`<p class="reason"><b>對位與細節：</b>${esc(g.detail)}</p>`:''}
   </details>
-  <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${b&&b.result?`・結果：${esc(b.result)} 贏`:''}</div>
+  <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${(()=>{const f=finalOf(g,b);if(!f)return'';if(b&&b.noBet)return`・🏁 已結束：${esc(f.winner)} 贏（我沒下注）`;if(b&&b.team)return`・🏁 已結束：${esc(f.winner)} 贏，我下${esc(b.team)} ${b.team===f.winner?'贏了 ✅':'輸了 ❌'}`;return`・🏁 已結束：${esc(f.winner)} 贏`;})()}</div>
    <div class="betrow">
     <button class="betbtn ${b&&b.team===g.awayTeam?'sel':''}" onclick="setBet(${i},'away')">${esc(g.awayTeam)}<small>賠率 ${esc(g.moneylineAway)}</small></button>
     <button class="betbtn ${b&&b.team===g.homeTeam?'sel':''}" onclick="setBet(${i},'home')">${esc(g.homeTeam)}<small>賠率 ${esc(g.moneylineHome)}</small></button>
@@ -181,8 +212,9 @@ async function loadLive(){
   DATA.games.forEach(g=>{const k=gameKey(g);
    const m=games.find(x=>x.away.includes(EN[g.awayTeam]||'@@')&&x.home.includes(EN[g.homeTeam]||'@@'));
    if(!m)return;
-   if(m.state!=='pre'){liveInfo[k]=m.awayScore+'-'+m.homeScore+' '+m.detail;changed=true;}
+   if(m.state!=='pre'){liveInfo[k]=m.awayScore+'-'+m.homeScore+' '+(m.state==='post'?'已結束':m.detail);changed=true;}
    if(m.state==='post'&&parseInt(m.awayScore)!==parseInt(m.homeScore)){const winner=parseInt(m.awayScore)>parseInt(m.homeScore)?g.awayTeam:g.homeTeam;
+    if(!liveFinal[k]||liveFinal[k].winner!==winner){liveFinal[k]={winner,awayScore:m.awayScore,homeScore:m.homeScore};saveFinal();changed=true;}
     if(bets[k]&&bets[k].result!==winner){bets[k].result=winner;betChanged=true;}}
    // ESPN 獨贏賠率變化 -> 只列市場觀察（雙方去水後市場勝率差，不縮放不封頂），正式勝率不覆蓋（用 moneyLine 欄位，details 是讓分字串不可用）
    const mlA=m.odds&&((m.odds.awayTeamOdds)||{}).moneyLine, mlH=m.odds&&((m.odds.homeTeamOdds)||{}).moneyLine;
@@ -213,5 +245,5 @@ async function loadPred(){
 }
 loadPred().then(loadLive);
 setInterval(loadLive,60000);setInterval(loadPred,300000);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=9').then(r=>r.update()).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.Capacitor){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});navigator.serviceWorker.register('sw.js?v=10').then(r=>r.update()).catch(()=>{})}
 </script></body></html>
