@@ -168,7 +168,7 @@ function renderGames(){
    </div>
    <div class="stakerow"><span class="probs">金額（萬）</span>
     <input type="number" min="0" step="1" inputmode="decimal" value="${b&&b.stake?b.stake:''}" onchange="setStake(${i},this.value)" placeholder="0">
-    ${[5,10,20,50].map(v=>`<button class="quick" onclick="setStake(${i},${v})">${v}萬</button>`).join('')}
+    ${[20,30,50,100,150,200].map(v=>`<button class="quick" onclick="setStake(${i},${v})">${v}萬</button>`).join('')}
     ${b?`<button class="quick" onclick="clearBet(${i})">取消記錄</button>`:''}
    </div></div></div>`;}).join('');
  renderRecord();
