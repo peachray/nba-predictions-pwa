@@ -26,6 +26,7 @@ h1{font-size:24px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px;margin-bott
 details{margin-top:10px;border-top:1px solid #334155;padding-top:8px}
 summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;color:#7dd3fc}
 details .reason{margin:6px 0}details b{color:#e2e8f0}
+.viewtabs{display:flex;gap:8px;margin:10px 0}.viewtab{flex:1;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-weight:700;cursor:pointer}.viewtab.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9}.plain{font-size:15px;line-height:1.85;color:#e2e8f0}.plain p{margin:8px 0}.plain b{color:#7dd3fc}
 .betbox{margin-top:12px;border-top:1px solid #334155;padding-top:12px}
 .betrow{display:flex;gap:8px}.betbtn{flex:1;min-height:56px;border-radius:12px;border:2px solid #475569;background:#0f172a;color:#e2e8f0;font-size:16px;font-weight:700;cursor:pointer;padding:6px}
 .betbtn small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
@@ -133,6 +134,9 @@ function summaryOf(g){
  if(g.upset)s+=` ⭐翻盤選${g.upset.team} ${g.upset.odds}，翻盤率${g.upset.prob}%、EV ${g.upset.ev>0?'+':''}${g.upset.ev}%。`;
  return s;
 }
+function plainHtml(g){if(!g.plainSummary)return '<p class="reason">此版尚無白話版，請看完整數據版。</p>';
+ return String(g.plainSummary).split('\n').map(line=>{const i=line.indexOf('：');return i>0?`<p><b>${esc(line.slice(0,i+1))}</b>${esc(line.slice(i+1))}</p>`:`<p>${esc(line)}</p>`}).join('');}
+function switchView(i,view){['plain','full'].forEach(v=>{document.getElementById(`view-${v}-${i}`).style.display=v===view?'block':'none';document.getElementById(`tab-${v}-${i}`).classList.toggle('active',v===view);});}
 function renderGames(){
  const bets=loadBets();
  document.getElementById('jumpnav').innerHTML=`<button class="jumpbtn rankbtn" onclick="document.getElementById('rank').scrollIntoView({behavior:'smooth',block:'start'})">🏆 最佳預測排名</button>`+DATA.games.map((g,i)=>{const b=bets[gameKey(g)];const mark=b&&b.noBet?`<span class="betmark nobetmark">⊘ 沒下注</span>`:b&&b.team?`<span class="betmark">✓ 下${esc(b.team)}${b.stake?` ${b.stake}萬`:''}</span>`:'';const cls=b&&b.noBet?' nobet':b&&b.team?' hasbet':'';const [fmark,fcls]=finalJumpMark(g,b);return `<button class="jumpbtn${cls}${fcls}" onclick="document.getElementById('game-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(g.awayTeam)}@${esc(g.homeTeam)}${mark}${fmark}</button>`;}).join('');
@@ -152,6 +156,9 @@ function renderGames(){
   ${g.upset?`<span class="badge upset">⭐ 翻盤選 ${esc(g.upset.team)} ${esc(g.upset.odds)}・翻盤率${g.upset.prob}%</span>`:''}</div>
   <div class="reason">${esc(summaryOf(g))}</div>
   <details><summary>📋 完整分析（點開縮放）</summary>
+   <div class="viewtabs"><button type="button" class="viewtab active" id="tab-plain-${i}" onclick="switchView(${i},'plain')">白話版</button><button type="button" class="viewtab" id="tab-full-${i}" onclick="switchView(${i},'full')">完整數據版</button></div>
+   <div class="plain" id="view-plain-${i}">${plainHtml(g)}</div>
+   <div id="view-full-${i}" style="display:none">
    <p class="reason"><b>分析全文：</b>${esc(g.reason)}</p>
    <p class="reason"><b>球員狀態：</b>${esc(g.playerStatus||'未提供')}</p>
    <p class="reason"><b>Edge：</b>${esc(g.edge||'未提供')}</p>
@@ -159,6 +166,7 @@ function renderGames(){
    <p class="reason"><b>戰績與淨勝分：</b>${esc(g.awayTeam)} ${esc(g.awayRecord)}・淨勝分 ${fmtM(g.awayAvgMargin)}（近10 ${fmtM(g.awayRecentMargin)}）；${esc(g.homeTeam)} ${esc(g.homeRecord)}・淨勝分 ${fmtM(g.homeAvgMargin)}（近10 ${fmtM(g.homeRecentMargin)}）。戰績好但淨勝分小＝贏得險、勝率下修；戰績差但淨勝分不差＝被低估。</p>
    <p class="reason"><b>攻防強制欄位（V2.1）：</b>${esc(g.defense||'本版尚未列入；17:00 起每場列雙方 ORtg/DRtg/TOV%/DREB%（賽季/近10），未取得標示。')}</p>
    ${g.detail&&!String(g.reason||'').includes(String(g.detail).slice(0,40))?`<p class="reason"><b>對位與細節：</b>${esc(g.detail)}</p>`:''}
+   </div>
   </details>
   <div class="betbox"><div class="probs" style="margin-bottom:8px">我的下注 <span class="tag ${cls}">${tag}</span>${b&&!b.noBet&&b.stake?`・${b.stake}萬`:''}${(()=>{const f=finalOf(g,b);if(!f)return'';if(b&&b.noBet)return`・🏁 已結束：${esc(f.winner)} 贏（我沒下注）`;if(b&&b.team)return`・🏁 已結束：${esc(f.winner)} 贏，我下${esc(b.team)} ${b.team===f.winner?'贏了 ✅':'輸了 ❌'}`;return`・🏁 已結束：${esc(f.winner)} 贏`;})()}</div>
    <div class="betrow">

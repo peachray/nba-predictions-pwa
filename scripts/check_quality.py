@@ -28,6 +28,7 @@ for i, g in enumerate(d.get("games", [])):
     if g.get("tier") not in (None,"明確推薦","傾向沒把握","完全觀望"): errs.append(f"{tag} tier 異常 {g.get('tier')}")
     u = g.get("upset")
     if u and not all(x in u for x in ("team","odds","prob","ev")): errs.append(f"{tag} upset 欄位不齊")
+    if not isinstance(g.get("plainSummary"),str) or len(g["plainSummary"])<80: errs.append(f"{tag} 缺 plainSummary 白話版（每場必填，結論/為什麼/誰上誰不上/風險）")
     if not g.get("defense"): errs.append(f"{tag} 缺 V2.1 攻防欄位 defense（ORtg/DRtg/TOV%/DREB% 賽季/近10，未取得須標示）")
 for i, u in enumerate(d.get("upsetCandidates", [])):
     if isinstance(u, str):
