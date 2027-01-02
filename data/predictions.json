@@ -1,16 +1,16 @@
 {
-  "edition_id": "2027-01-02-1700",
-  "edition": "17:00 初步版",
+  "edition_id": "2027-01-02-1700-correction-1800",
+  "edition": "17:00 初步版（18:00更正版）",
   "gameDateUs": "2027-01-02",
   "reportDate": "2027-01-02",
-  "updatedAt": "2027-01-02T17:20:00+08:00",
+  "updatedAt": "2027-01-02T18:10:00+08:00",
   "deadlineNote": "23:00最終版／下注截止24:00",
-  "summary": "【17:00初步版／23:00最終版／下注截止24:00】美國1/2十場（台灣1/3 02:00-11:00）。正式：太陽85%、雷霆84%、湖人71%、勇士70%、熱火67%、金塊64%、塞爾提克63%、老鷹60%、灰狼59%；傾向騎士55%。關鍵定價：獨行俠背靠背Flagg P45%、塞爾提克背靠背Tatum P85%/Paul George P45%、灰狼Edwards Out、勇士Curry Probable，皆已計入不默認可用。翻盤候選：⭐1獨行俠+193（翻盤率40%、收縮後Edge約+3.7pp）、⭐2籃網+287（30%、收縮後約+2.0pp），與正式推薦不同邊、勝率較低但期望支票報酬高。官方PDF未直接讀到、CBS直連被擋，傷兵以聯盟1AM ET報告彙整+ESPN交叉，信心中/低；裁判未公布。Covers 3:59AM ET更新，三場開盤獨贏未顯示以共識賠率補並註明。",
+  "summary": "【18:00更正版（23:00最終版前持續更新）／23:00最終版／下注截止24:00】更正原因：17:00版漏列勇士核心Anthony Davis首秀（Kerr週五已確認可打對籃網），屬上一版資料錯誤，依規則立即更正。受影響一場：籃網@勇士 勇士70%→73%（模型69→72，Davis首秀計入、磨合折扣已含）、籃網30%→27%，籃網翻盤候選移除（收縮後Edge約+1.1pp未達門檻）；另國王@太陽獨贏依Covers原始檔修正為+497/-680（勝率不變）。其餘八場勝率/推薦未變。正式：太陽85%、雷霆84%、勇士73%、湖人71%、熱火67%、金塊64%、塞爾提克63%、老鷹60%、灰狼59%；傾向騎士55%。翻盤候選僅⭐1獨行俠+193（40%）。18:00查核：交易今昨兩日無涉及當批球隊的新異動（Porzingis買斷接近未完成、Green離隊待處置，皆非當批戰力）；傷兵仍為聯盟1AM ET報告、獨行俠/塞爾提克/爵士週六報告未提交已逐人給P；Covers 4:57AM ET同口徑無≥5pp移動。23:00最終版與24:00截止不變。",
   "bestRanking": [
     "太陽 85%",
     "雷霆 84%",
+    "勇士 73%",
     "湖人 71%",
-    "勇士 70%",
     "熱火 67%",
     "金塊 64%",
     "塞爾提克 63%",
@@ -25,7 +25,7 @@
       "matchup": "國王@太陽",
       "confidence": "中",
       "risk": "中",
-      "ev": -2.4
+      "ev": -2.5
     },
     {
       "team": "雷霆",
@@ -36,20 +36,20 @@
       "ev": -2.0
     },
     {
+      "team": "勇士",
+      "winProb": 73,
+      "matchup": "籃網@勇士",
+      "confidence": "中",
+      "risk": "中",
+      "ev": -6.2
+    },
+    {
       "team": "湖人",
       "winProb": 71,
       "matchup": "湖人@公牛",
       "confidence": "中",
       "risk": "中",
       "ev": -2.2
-    },
-    {
-      "team": "勇士",
-      "winProb": 70,
-      "matchup": "籃網@勇士",
-      "confidence": "中",
-      "risk": "中",
-      "ev": -10.1
     },
     {
       "team": "熱火",
@@ -107,13 +107,6 @@
       "prob": 40,
       "ev": 8.6,
       "rank": 1
-    },
-    {
-      "team": "籃網",
-      "odds": "+287",
-      "prob": 30,
-      "ev": 8.1,
-      "rank": 2
     }
   ],
   "games": [
@@ -145,7 +138,7 @@
       "awayStreak": 1,
       "homeStreak": -1,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 50.3,
       "baselineExplanation": {
         "status": "explained",
@@ -218,7 +211,7 @@
       "awayStreak": -1,
       "homeStreak": 1,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 59.2,
       "baselineExplanation": {
         "status": "explained",
@@ -291,7 +284,7 @@
       "awayStreak": -5,
       "homeStreak": -10,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 38.8,
       "baselineExplanation": {
         "status": "explained",
@@ -364,7 +357,7 @@
       "awayStreak": -1,
       "homeStreak": -1,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 38.5,
       "baselineExplanation": {
         "status": "explained",
@@ -437,7 +430,7 @@
       "awayStreak": 6,
       "homeStreak": 2,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 53.7,
       "baselineExplanation": {
         "status": "explained",
@@ -515,7 +508,7 @@
       "awayStreak": 3,
       "homeStreak": -3,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 31.1,
       "baselineExplanation": {
         "status": "explained",
@@ -588,7 +581,7 @@
       "awayStreak": -2,
       "homeStreak": 5,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 83.3,
       "baselineExplanation": {
         "status": "explained",
@@ -641,12 +634,12 @@
       "moneylineAway": "+287",
       "moneylineHome": "-351",
       "totalLine": "226",
-      "winProbAway": 30,
-      "winProbHome": 70,
+      "winProbAway": 27,
+      "winProbHome": 73,
       "marketProbAway": 24.9,
       "marketProbHome": 75.1,
-      "modelProbAway": 31,
-      "modelProbHome": 69,
+      "modelProbAway": 28,
+      "modelProbHome": 72,
       "confidence": "中",
       "riskLevel": "中",
       "risk": "中",
@@ -661,15 +654,15 @@
       "awayStreak": 1,
       "homeStreak": 1,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 68.0,
       "baselineExplanation": {
         "status": "explained",
-        "gap_pp": 2.0,
+        "gap_pp": 5.0,
         "items": [
           {
             "factor": "injuries_replacement",
-            "pp": 0,
+            "pp": 3,
             "source": "evidence://availability"
           },
           {
@@ -688,41 +681,36 @@
             "source": "evidence://factors"
           }
         ],
-        "total_pp": 2.0,
-        "itemized_total_pp": 2.0,
+        "total_pp": 5.0,
+        "itemized_total_pp": 5.0,
         "unexplained_remainder_pp": 0.0,
         "shrink_applied_pp": 0.0,
         "replacement_layer_checked": true
       },
-      "playerStatus": "勇士Stephen Curry(右膝)Probable P85%、Jimmy Butler III/De'Anthony Melton/Gary Payton II/Brandin Podziemski Out；籃網Nolan Traore Out。官方PDF未直接讀到，以聯盟報告彙整交叉。",
+      "playerStatus": "【18:00更正】勇士Anthony Davis已獲准首秀對籃網(Kerr週五確認，17:00版漏列核心屬資料錯誤，現計入)、Stephen Curry(右膝)Probable P85%、Jimmy Butler III/De'Anthony Melton/Gary Payton II/Brandin Podziemski Out；籃網Nolan Traore Out。官方PDF未直接讀到，以聯盟報告彙整交叉。",
       "defense": "V2.1賽季(HoopsNightly 1/2) ORtg/DRtg/TOV%/REB%：籃網 113.0/116.7/17.1/50.2，勇士 113.6/114.3/16.7/50.9；對手被迫TOV%/對手OREB%未取得(none_in_source)，近10四項未取得(none_in_source)，REB%為總籃板率非DREB%。",
-      "reason": "中風險。評分勇士-1.0對籃網-4.0、淨勝分-0.6對-3.7、勇士主場12勝4敗；但近10淨勝分籃網+1.3優於勇士-4.2、勇士多名輪替缺陣，封頂70%。崩盤風險：勇士失誤TOV%16.7。裁判未公布未計入。 三勝率(客/主)：市場24.9/75.1、模型31/69、綜合30/70；Edge 籃網+5.1pp、勇士-5.1pp，建議隊EV-10.1%。翻盤籃網+287、翻盤率30%、爆冷Edge+5.1pp、EV+16.1%，投10萬期望拿回約11.61萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約+2.5pp、EV約+8.1%，收縮後仍達甜蜜區門檻列翻盤候選。 基準分歧說明：簡單基準主隊68.0%、綜合主隊70%、差距+2.0pp，逐項見baselineExplanation。連勝連敗：籃網+1、勇士+1。",
-      "detail": "中風險。評分勇士-1.0對籃網-4.0、淨勝分-0.6對-3.7、勇士主場12勝4敗；但近10淨勝分籃網+1.3優於勇士-4.2、勇士多名輪替缺陣，封頂70%。崩盤風險：勇士失誤TOV%16.7。裁判未公布未計入。 三勝率(客/主)：市場24.9/75.1、模型31/69、綜合30/70；Edge 籃網+5.1pp、勇士-5.1pp，建議隊EV-10.1%。翻盤籃網+287、翻盤率30%、爆冷Edge+5.1pp、EV+16.1%，投10萬期望拿回約11.61萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約+2.5pp、EV約+8.1%，收縮後仍達甜蜜區門檻列翻盤候選。 基準分歧說明：簡單基準主隊68.0%、綜合主隊70%、差距+2.0pp，逐項見baselineExplanation。連勝連敗：籃網+1、勇士+1。",
-      "plainSummary": "結論：下勇士贏，70%；籃網是第二翻盤候選。\n為什麼：勇士主場強、核心可能出賽，但最近10場狀態比籃網差。\n誰上誰不上：勇士核心可能出賽、多名輪替缺陣。\n風險與翻盤：籃網+287、翻盤率30%，期望報酬不錯但勝率較低。",
-      "summary": "👉下勇士贏（70%），中信心/中風險。",
-      "isUpsetPick": true,
+      "reason": "中風險。評分勇士-1.0對籃網-4.0、淨勝分-0.6對-3.7、勇士主場12勝4敗；近10淨勝分籃網+1.3優於勇士-4.2、多名輪替缺陣仍是扣分，但Anthony Davis首秀已確認可打(17:00漏列，injuries因子+3pp，首秀磨合/分鐘折扣已含，不全額計明星上限)，模型69→72、綜合70→73%。崩盤風險：勇士失誤TOV%16.7、Davis首秀磨合。裁判未公布未計入。 三勝率(客/主)：市場24.9/75.1、模型28/72、綜合27/73；Edge 籃網+2.1pp、勇士-2.1pp，建議隊EV-6.2%。翻盤籃網+287、翻盤率27%、爆冷Edge+2.1pp、EV+4.5%，投10萬期望拿回約10.45萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約+1.1pp、EV約+2.2%，未達候選門檻不列。 基準分歧說明：簡單基準主隊68.0%、綜合主隊73%、差距+5.0pp，逐項見baselineExplanation。連勝連敗：籃網+1、勇士+1。",
+      "detail": "中風險。評分勇士-1.0對籃網-4.0、淨勝分-0.6對-3.7、勇士主場12勝4敗；近10淨勝分籃網+1.3優於勇士-4.2、多名輪替缺陣仍是扣分，但Anthony Davis首秀已確認可打(17:00漏列，injuries因子+3pp，首秀磨合/分鐘折扣已含，不全額計明星上限)，模型69→72、綜合70→73%。崩盤風險：勇士失誤TOV%16.7、Davis首秀磨合。裁判未公布未計入。 三勝率(客/主)：市場24.9/75.1、模型28/72、綜合27/73；Edge 籃網+2.1pp、勇士-2.1pp，建議隊EV-6.2%。翻盤籃網+287、翻盤率27%、爆冷Edge+2.1pp、EV+4.5%，投10萬期望拿回約10.45萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約+1.1pp、EV約+2.2%，未達候選門檻不列。 基準分歧說明：簡單基準主隊68.0%、綜合主隊73%、差距+5.0pp，逐項見baselineExplanation。連勝連敗：籃網+1、勇士+1。",
+      "plainSummary": "結論：下勇士贏，73%（18:00更正版，原70%）。\n為什麼：勇士主場強，而且新核心Anthony Davis這場首秀已確認能打，17:00版漏算了這一點。\n誰上誰不上：Davis確定首秀、Curry可能出賽、多名輪替缺陣。\n風險與翻盤：籃網翻盤率降到27%，賠率+287的期望報酬已不夠好，翻盤候選移除。",
+      "summary": "👉下勇士贏（73%），中信心/中風險。",
+      "isUpsetPick": false,
       "pickChanged": false,
       "changeNote": null,
-      "edge": -5.1,
-      "ev": -10.1,
-      "upsetRank": 2,
-      "upsetTeam": "籃網",
-      "upsetOdds": "+287",
-      "upsetProb": 30,
-      "upsetEV": 8.1
+      "edge": -2.1,
+      "ev": -6.2
     },
     {
       "tipoffTaipei": "1/3 10:00",
       "awayTeam": "國王",
       "homeTeam": "太陽",
       "pickTeam": "太陽",
-      "moneylineAway": "+501",
-      "moneylineHome": "-677",
+      "moneylineAway": "+497",
+      "moneylineHome": "-680",
       "totalLine": "225.5",
       "winProbAway": 15,
       "winProbHome": 85,
-      "marketProbAway": 16.0,
-      "marketProbHome": 84.0,
+      "marketProbAway": 16.1,
+      "marketProbHome": 83.9,
       "modelProbAway": 14,
       "modelProbHome": 86,
       "confidence": "中",
@@ -739,7 +727,7 @@
       "awayStreak": -6,
       "homeStreak": 3,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 89.3,
       "baselineExplanation": {
         "status": "explained",
@@ -774,15 +762,15 @@
       },
       "playerStatus": "太陽Dillon Brooks/Koa Peat/Mark Williams Out；國王Ben Simmons/Gabe Vincent/Leaky Black Out、De'Andre Hunter(右髖)Questionable P50%。國王替代層已查：近10淨勝分-13.3、6連敗，板凳產量低。官方PDF未直接讀到，以聯盟報告彙整交叉。",
       "defense": "V2.1賽季(HoopsNightly 1/2) ORtg/DRtg/TOV%/REB%：國王 106.6/119.4/16.4/48.8，太陽 115.6/116.0/14.4/48.4；對手被迫TOV%/對手OREB%未取得(none_in_source)，近10四項未取得(none_in_source)，REB%為總籃板率非DREB%。",
-      "reason": "中風險。評分太陽-0.7對國王-10.7、淨勝分-0.4對-12.8、近10 +4.4對-13.3、太陽3連勝主場、國王6連敗。太陽85%，自身淨勝分為負封頂不給90。崩盤風險：太陽防守DRtg116.0。裁判未公布未計入。 三勝率(客/主)：市場16.0/84.0、模型14/86、綜合15/85；Edge 國王-1.0pp、太陽+1.0pp，建議隊EV-2.4%。翻盤國王+501、翻盤率15%、爆冷Edge-1.0pp、EV-9.9%，投10萬期望拿回約9.01萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約-0.5pp、EV約-5.0%，未達候選門檻不列。 基準分歧說明：簡單基準主隊89.3%、綜合主隊85%、差距-4.3pp，逐項見baselineExplanation。連勝連敗：國王-6、太陽+3。",
-      "detail": "中風險。評分太陽-0.7對國王-10.7、淨勝分-0.4對-12.8、近10 +4.4對-13.3、太陽3連勝主場、國王6連敗。太陽85%，自身淨勝分為負封頂不給90。崩盤風險：太陽防守DRtg116.0。裁判未公布未計入。 三勝率(客/主)：市場16.0/84.0、模型14/86、綜合15/85；Edge 國王-1.0pp、太陽+1.0pp，建議隊EV-2.4%。翻盤國王+501、翻盤率15%、爆冷Edge-1.0pp、EV-9.9%，投10萬期望拿回約9.01萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約-0.5pp、EV約-5.0%，未達候選門檻不列。 基準分歧說明：簡單基準主隊89.3%、綜合主隊85%、差距-4.3pp，逐項見baselineExplanation。連勝連敗：國王-6、太陽+3。",
+      "reason": "中風險。評分太陽-0.7對國王-10.7、淨勝分-0.4對-12.8、近10 +4.4對-13.3、太陽3連勝主場、國王6連敗。太陽85%，自身淨勝分為負封頂不給90。崩盤風險：太陽防守DRtg116.0。裁判未公布未計入。 三勝率(客/主)：市場16.1/83.9、模型14/86、綜合15/85；Edge 國王-1.1pp、太陽+1.1pp，建議隊EV-2.5%。翻盤國王+497、翻盤率15%、爆冷Edge-1.1pp、EV-10.5%，投10萬期望拿回約8.95萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約-0.6pp、EV約-5.2%，未達候選門檻不列。 基準分歧說明：簡單基準主隊89.3%、綜合主隊85%、差距-4.3pp，逐項見baselineExplanation。連勝連敗：國王-6、太陽+3。",
+      "detail": "中風險。評分太陽-0.7對國王-10.7、淨勝分-0.4對-12.8、近10 +4.4對-13.3、太陽3連勝主場、國王6連敗。太陽85%，自身淨勝分為負封頂不給90。崩盤風險：太陽防守DRtg116.0。裁判未公布未計入。 三勝率(客/主)：市場16.1/83.9、模型14/86、綜合15/85；Edge 國王-1.1pp、太陽+1.1pp，建議隊EV-2.5%。翻盤國王+497、翻盤率15%、爆冷Edge-1.1pp、EV-10.5%，投10萬期望拿回約8.95萬；Edge主要來自近況/傷兵調降熱門，強制收縮一半後Edge約-0.6pp、EV約-5.2%，未達候選門檻不列。 基準分歧說明：簡單基準主隊89.3%、綜合主隊85%、差距-4.3pp，逐項見baselineExplanation。連勝連敗：國王-6、太陽+3。",
       "plainSummary": "結論：下太陽贏，85%。\n為什麼：國王6連敗、最近10場輸很多，太陽主場3連勝。\n誰上誰不上：太陽三人缺陣；國王多人缺陣、一人成疑。\n風險與翻盤：國王翻盤率15%，賠率再高也不划算。",
       "summary": "👉下太陽贏（85%），中信心/中風險。",
       "isUpsetPick": false,
       "pickChanged": false,
       "changeNote": null,
-      "edge": 1.0,
-      "ev": -2.4
+      "edge": 1.1,
+      "ev": -2.5
     },
     {
       "tipoffTaipei": "1/3 11:00",
@@ -812,7 +800,7 @@
       "awayStreak": 14,
       "homeStreak": 1,
       "marginSource": "HoopsNightly season net + StatMuse last10 net (captured 2027-01-02)",
-      "marginCapturedAt": "2027-01-02T17:05:00+08:00",
+      "marginCapturedAt": "2027-01-02T18:00:00+08:00",
       "baselineHome": 30.9,
       "baselineExplanation": {
         "status": "explained",
